@@ -1,4 +1,4 @@
-# Live setup: Caddy (automatic HTTPS) -> app -> Postgres. Only ports 80 and 443 are open to the world.
+# Live setup behind the VPS's existing nginx: nginx (HTTPS) -> 127.0.0.1:3200 -> app -> Postgres.
 # Run with: docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
 services:
   db:
@@ -36,20 +36,8 @@ services:
       LOCAL_LOGIN: ${LOCAL_LOGIN:-false}
       LOCAL_LOGIN_EMAIL: ${LOCAL_LOGIN_EMAIL:-}
       LOCAL_LOGIN_PASSWORD: ${LOCAL_LOGIN_PASSWORD:-}
-
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    depends_on: [app]
     ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      DOMAIN: ${DOMAIN}
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
+      - "127.0.0.1:3200:3000" # local only; nginx forwards to this
 
 volumes:
   pgdata:
-  caddy_data:
