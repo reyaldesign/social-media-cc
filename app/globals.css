@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Light theme only. The scaffold's dark-mode switch made text near-white on our light cards. */
+:root {
+  color-scheme: light;
+  /* Reyal Design: the deep maroon-black of the logo gradient, the site's red (#A20E26) and amber (#FFAD08). */
+  --brand: #1f0b10;
+  --brand-2: #36131c;
+  --brand-3: #5c1a29;
+  --accent: #a20e26;
+  --accent-2: #84091f;
+  --gold: #ffad08;
+  --line: #e9e9f0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: #1f1b2d;
+  font-family: var(--font-sans);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid #dfdfe8;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+.field:focus {
+  outline: 2px solid var(--brand-3);
+  outline-offset: -1px;
+}
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+.btn:hover {
+  background: var(--accent-2);
+}
+.btn:disabled {
+  opacity: 0.6;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  color: #6f6b80;
+}
+
+/* Metricool-style KPI tile: pastel background, dark text. White text on these pastels measured
+   only 1.8 to 3.0:1; dark text gives 5.6 to 9.1:1 (WCAG AA needs 4.5:1). */
+.tile {
+  min-width: 6.5rem;
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  text-align: center;
+  color: #1f1b2d;
+}
+.tile b {
+  display: block;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+.tile span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Keyboard users must always see where focus is. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.tile-grey {
+  background: #e4e6eb;
+  color: #3a3650;
+}
+
+/* Client report: print or save as PDF from the browser. */
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .card {
+    break-inside: avoid;
+  }
+  .tile {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
