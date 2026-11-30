@@ -43,3 +43,7 @@ next-env.d.ts
 
 .env.production
 !.env.production.example
+
+# database exports hold client data
+data.sql
+*.sql.gz
