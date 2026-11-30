@@ -3,7 +3,7 @@
 Needs: a VPS with Docker + Docker Compose, and a DNS **A record** for the subdomain pointing at the VPS IP.
 
 1. **Get the code** on the VPS from the Reyal GitHub repo:
-   `git clone git@github.com:<org>/<repo>.git /opt/smcc` (add the VPS's SSH key as a read-only deploy key on the repo first).
+   `git clone https://github.com/reyaldesign/social-media-cc.git /opt/smcc` (once the repo is private, add a read-only deploy key and clone over SSH instead).
 2. **Secrets** on the VPS: `cd /opt/smcc && cp .env.production.example .env.production`, then fill with fresh values:
    `openssl rand -base64 32` for AUTH_SECRET, POSTGRES_PASSWORD, LOCAL_LOGIN_PASSWORD (use a long one, the site is public);
    `openssl rand -hex 32` for ENCRYPTION_KEY. Add the Anthropic key. `chmod 600 .env.production`.
